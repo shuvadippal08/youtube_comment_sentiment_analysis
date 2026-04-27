@@ -138,6 +138,22 @@
         <div class="gauge-count" id="cntNeutral">0 comments</div>
       </div>
 
+      <div class="gauge-card gauge-mixed">
+        <div class="gauge-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="gauge-track" cx="60" cy="60" r="50" />
+            <circle class="gauge-fill" id="arcMixed" cx="60" cy="60" r="50"
+              stroke-dasharray="0 314"
+              stroke-dashoffset="78.5" />
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-pct" id="pctMixed">0%</span>
+          </div>
+        </div>
+        <div class="gauge-label">Mixed</div>
+        <div class="gauge-count" id="cntMixed">0 comments</div>
+      </div>
+      
       <div class="gauge-card gauge-negative">
         <div class="gauge-ring">
           <svg viewBox="0 0 120 120">
@@ -154,21 +170,6 @@
         <div class="gauge-count" id="cntNegative">0 comments</div>
       </div>
 
-      <div class="gauge-card gauge-mixed">
-        <div class="gauge-ring">
-          <svg viewBox="0 0 120 120">
-            <circle class="gauge-track" cx="60" cy="60" r="50" />
-            <circle class="gauge-fill" id="arcMixed" cx="60" cy="60" r="50"
-              stroke-dasharray="0 314"
-              stroke-dashoffset="78.5" />
-          </svg>
-          <div class="gauge-center">
-            <span class="gauge-pct" id="pctMixed">0%</span>
-          </div>
-        </div>
-        <div class="gauge-label">Mixed</div>
-        <div class="gauge-count" id="cntMixed">0 comments</div>
-      </div>
     </div>
 
     <!-- Stacked bar -->
@@ -181,18 +182,18 @@
         <div class="bar-seg bar-seg-neu" id="barNeu" style="width:0%">
           <span class="bar-seg-label"></span>
         </div>
-        <div class="bar-seg bar-seg-neg" id="barNeg" style="width:0%">
+        <div class="bar-seg bar-seg-mix" id="barMix" style="width:0%">
           <span class="bar-seg-label"></span>
         </div>
-        <div class="bar-seg bar-seg-mix" id="barMix" style="width:0%">
+        <div class="bar-seg bar-seg-neg" id="barNeg" style="width:0%">
           <span class="bar-seg-label"></span>
         </div>
       </div>
       <div class="bar-legend">
         <span class="legend-dot pos"></span>Positive
         <span class="legend-dot neu"></span>Neutral
-        <span class="legend-dot neg"></span>Negative
         <span class="legend-dot mix"></span>Mixed
+        <span class="legend-dot neg"></span>Negative
       </div>
     </div>
 
