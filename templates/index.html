@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentimentScope · YouTube Analyser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ░░ BACKGROUND MESH ░░ -->
+  <div class="bg-mesh">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ░░ HEADER ░░ -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">SentimentScope</span>
+    </div>
+    <div class="header-badge">Powered by Azure AI</div>
+  </header>
+
+  <!-- ░░ HERO ░░ -->
+  <section class="hero">
+    <div class="hero-eyebrow">YouTube Comment Intelligence</div>
+    <h1 class="hero-title">Decode the<br /><em>Crowd's Voice</em></h1>
+    <p class="hero-sub">Paste any YouTube link — we fetch every comment and run Azure Cognitive sentiment analysis to reveal the true emotional pulse of your audience.</p>
+  </section>
+
+  <!-- ░░ INPUT CARD ░░ -->
+  <section class="input-section">
+    <div class="input-card">
+      <div class="input-row">
+        <div class="url-wrap">
+          <span class="url-icon">▶</span>
+          <input
+            id="videoUrl"
+            type="text"
+            placeholder="https://www.youtube.com/watch?v=..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="count-wrap">
+          <label for="maxComments">Comments</label>
+          <select id="maxComments">
+            <option value="50">50</option>
+            <option value="100" selected>100</option>
+            <option value="200">200</option>
+            <option value="300">300</option>
+            <option value="500">500</option>
+          </select>
+        </div>
+        <button id="analyzeBtn" class="btn-analyze">
+          <span class="btn-text">Analyse</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+
+      <!-- Error banner -->
+      <div id="errorBanner" class="error-banner hidden">
+        <span class="error-icon">⚠</span>
+        <span id="errorMsg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ LOADER ░░ -->
+  <div id="loader" class="loader hidden">
+    <div class="loader-ring"></div>
+    <div class="loader-ring loader-ring-2"></div>
+    <p class="loader-label">Fetching & Analysing comments…</p>
+  </div>
+
+  <!-- ░░ RESULTS ░░ -->
+  <section id="results" class="results hidden">
+
+    <!-- Video card -->
+    <div class="video-card">
+      <img id="thumbImg" class="thumb" src="" alt="Thumbnail" />
+      <div class="video-meta">
+        <h2 id="videoTitle" class="video-title"></h2>
+        <p id="channelName" class="channel-name"></p>
+        <div class="stat-pills">
+          <div class="stat-pill">
+            <span class="stat-icon">👁</span>
+            <span id="viewCount"></span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">♥</span>
+            <span id="likeCount"></span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">💬</span>
+            <span id="commentCount"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary gauges -->
+    <div class="summary-grid">
+      <div class="gauge-card gauge-positive">
+        <div class="gauge-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="gauge-track" cx="60" cy="60" r="50" />
+            <circle class="gauge-fill" id="arcPositive" cx="60" cy="60" r="50"
+              stroke-dasharray="0 314"
+              stroke-dashoffset="78.5" />
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-pct" id="pctPositive">0%</span>
+          </div>
+        </div>
+        <div class="gauge-label">Positive</div>
+        <div class="gauge-count" id="cntPositive">0 comments</div>
+      </div>
+
+      <div class="gauge-card gauge-neutral">
+        <div class="gauge-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="gauge-track" cx="60" cy="60" r="50" />
+            <circle class="gauge-fill" id="arcNeutral" cx="60" cy="60" r="50"
+              stroke-dasharray="0 314"
+              stroke-dashoffset="78.5" />
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-pct" id="pctNeutral">0%</span>
+          </div>
+        </div>
+        <div class="gauge-label">Neutral</div>
+        <div class="gauge-count" id="cntNeutral">0 comments</div>
+      </div>
+
+      <div class="gauge-card gauge-negative">
+        <div class="gauge-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="gauge-track" cx="60" cy="60" r="50" />
+            <circle class="gauge-fill" id="arcNegative" cx="60" cy="60" r="50"
+              stroke-dasharray="0 314"
+              stroke-dashoffset="78.5" />
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-pct" id="pctNegative">0%</span>
+          </div>
+        </div>
+        <div class="gauge-label">Negative</div>
+        <div class="gauge-count" id="cntNegative">0 comments</div>
+      </div>
+
+      <div class="gauge-card gauge-mixed">
+        <div class="gauge-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="gauge-track" cx="60" cy="60" r="50" />
+            <circle class="gauge-fill" id="arcMixed" cx="60" cy="60" r="50"
+              stroke-dasharray="0 314"
+              stroke-dashoffset="78.5" />
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-pct" id="pctMixed">0%</span>
+          </div>
+        </div>
+        <div class="gauge-label">Mixed</div>
+        <div class="gauge-count" id="cntMixed">0 comments</div>
+      </div>
+    </div>
+
+    <!-- Stacked bar -->
+    <div class="bar-section">
+      <div class="bar-label">Overall Sentiment Distribution</div>
+      <div class="stacked-bar">
+        <div class="bar-seg bar-seg-pos" id="barPos" style="width:0%">
+          <span class="bar-seg-label"></span>
+        </div>
+        <div class="bar-seg bar-seg-neu" id="barNeu" style="width:0%">
+          <span class="bar-seg-label"></span>
+        </div>
+        <div class="bar-seg bar-seg-neg" id="barNeg" style="width:0%">
+          <span class="bar-seg-label"></span>
+        </div>
+        <div class="bar-seg bar-seg-mix" id="barMix" style="width:0%">
+          <span class="bar-seg-label"></span>
+        </div>
+      </div>
+      <div class="bar-legend">
+        <span class="legend-dot pos"></span>Positive
+        <span class="legend-dot neu"></span>Neutral
+        <span class="legend-dot neg"></span>Negative
+        <span class="legend-dot mix"></span>Mixed
+      </div>
+    </div>
+
+    <!-- Filter tabs + Comment list -->
+    <div class="comments-section">
+      <div class="section-header">
+        <h3>Comment Breakdown</h3>
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="positive">Positive</button>
+          <button class="tab" data-filter="neutral">Neutral</button>
+          <button class="tab" data-filter="negative">Negative</button>
+          <button class="tab" data-filter="mixed">Mixed</button>
+        </div>
+      </div>
+      <div id="commentList" class="comment-list"></div>
+    </div>
+
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="footer">
+    Built with Flask · Azure Text Analytics · YouTube Data API v3
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
